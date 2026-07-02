@@ -1,0 +1,110 @@
+:root { --negro: #1a1a1a; --naranja: #ff6a00; --gris: #f5f5f5; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+html { scroll-behavior: smooth; }
+body { color: var(--negro); line-height: 1.6; }
+.container { max-width: 1000px; margin: auto; padding: 0 20px; }
+
+/* HEADER + MENU */
+header { background: var(--negro); color: white; padding: 15px 0; position: sticky; top: 0; z-index: 10; }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+header h1 { font-size: 1.5rem; }
+.menu { display: flex; list-style: none; gap: 25px; }
+.menu a { color: white; text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
+.menu a:hover { color: var(--naranja); }
+.menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.8rem; cursor: pointer; }
+
+/* HERO */
+.hero { background: linear-gradient(rgba(0,0,0,.6), rgba(19, 5, 2, 0.247)), url('img/hero.jpg') center/cover; color: white; text-align: center; padding: 100px 20px; }
+.hero h2 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px #000; }
+.hero p { font-size: 1.2rem; margin-bottom: 25px; text-shadow: 1px 1px 3px #000; }
+.btn-wsp { background: #25D366; color: white; padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.1rem; display: inline-block; transition: background 0.2s ease, transform 0.2s ease; }
+.btn-wsp:hover { background: #1ebe5b; transform: scale(1.05); }
+
+section { padding: 60px 0; }
+h3 { text-align: center; font-size: 2rem; margin-bottom: 40px; }
+
+/* GALERIA CON EFECTO HOVER NUEVO */
+.galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.galeria div { 
+  transition: all 0.3s ease; /* Para que la tarjeta entera se mueva */
+}
+.galeria img { 
+  width: 100%; 
+  height: 250px; 
+  object-fit: cover; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+  transition: all 0.3s ease; /* Animación suave */
+  cursor: pointer;
+}
+
+.galeria .imagen-completa {
+    object-position: center 25%;
+}
+
+.galeria p { 
+  text-align: center; 
+  margin-top: 8px; 
+  font-weight: 600; 
+  transition: color 0.3s ease;
+}
+
+/* EFECTO AL PASAR EL MOUSE POR LA TARJETA */
+.galeria div:hover {
+  transform: translateY(-8px); /* Levanta toda la tarjeta */
+}
+.galeria div:hover img {
+  transform: scale(1.03); /* La imagen crece un poco */
+  box-shadow: 0 12px 20px rgba(255, 106, 0, 0.3); /* Sombra naranja más grande */
+  filter: brightness(1.05); /* Se aclara */
+}
+.galeria div:hover p {
+  color: var(--naranja); /* El texto se pone naranja */
+}
+
+/* POR QUE */
+.porque { background: var(--gris); }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; text-align: center; }
+.card { background: white; padding: 30px 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+.card h4 { color: var(--naranja); margin-bottom: 10px; }
+
+footer { background: var(--negro); color: white; text-align: center; padding: 40px 20px; }
+.wsp-flotante { position: fixed; bottom: 20px; right: 20px; background: #25D366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 100; font-size: 2rem; color: white; text-decoration: none; transition: transform 0.2s ease; }
+.wsp-flotante:hover { transform: scale(1.1); }
+
+/* ========= RESPONSIVE ========= */
+
+/* Tablet: hasta 700px */
+@media (max-width: 700px) {
+  .galeria { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .hero h2 { font-size: 2rem; }
+}
+
+/* Celular: hasta 500px */
+@media (max-width: 500px) {
+  .nav-container { padding: 0 15px; }
+  .menu { 
+    display: none; 
+    flex-direction: column; 
+    position: absolute; 
+    top: 60px; 
+    left: 0; 
+    width: 100%; 
+    background: rgba(26, 26,26, 0.95); 
+    padding: 20px 0; 
+    text-align: center; 
+    gap: 15px;
+    border-top: 1px solid #333;
+  }
+  .menu.active { display: flex; }
+  .menu-toggle { display: block; }
+
+  .galeria { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .hero { padding: 60px 20px; }
+  .hero h2 { font-size: 1.8rem; }
+  .hero p { font-size: 1rem; }
+  h3 { font-size: 1.6rem; }
+}

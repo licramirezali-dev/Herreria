@@ -14,7 +14,7 @@ header h1 { font-size: 1.5rem; }
 .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.8rem; cursor: pointer; }
 
 /* HERO */
-.hero { background: linear-gradient(rgba(0,0,0,.6), rgba(19, 5, 2, 0.247)), url('img/hero.jpg') center/cover; color: white; text-align: center; padding: 100px 20px; }
+.hero { background: linear-gradient(rgba(0,0,0,.6), rgba(19, 5, 2, 0.247)), url('img/porton4.jpg') center/cover; color: white; text-align: center; padding: 100px 20px; }
 .hero h2 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px #000; }
 .hero p { font-size: 1.2rem; margin-bottom: 25px; text-shadow: 1px 1px 3px #000; }
 .btn-wsp { background: #25D366; color: white; padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.1rem; display: inline-block; transition: background 0.2s ease, transform 0.2s ease; }
